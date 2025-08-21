@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+<link rel="stylesheet" href="./css/swap.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+</head>
+<body>
+    <div class="swapper-container">
+        <h1>Value Swapper Without Third Variable</h1>
+        
+        <div class="input-group">
+            <label for="value1">First Value:</label>
+            <input type="text" id="value1" placeholder="Enter first value">
+        </div>
+        
+        <div class="input-group">
+            <label for="value2">Second Value:</label>
+            <input type="text" id="value2" placeholder="Enter second value">
+        </div>
+        
+        <button onclick="performSwap()">
+            <i class="fas fa-exchange-alt"></i> Swap Values
+        </button>
+        
+        <div id="error" class="error"></div>
+        
+        <div id="result" class="hidden">
+            <div class="result-title">Swapped Values:</div>
+            <div class="values-container">
+                <div class="value-box value-1" id="swappedValue1"></div>
+                <div class="swap-icon">
+                    <i class="fas fa-exchange-alt"></i>
+                </div>
+                <div class="value-box value-2" id="swappedValue2"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+      
+        function swapValues(a, b) {
+  
+            a = a + b;
+            b = a - b;
+            a = a - b;
+            
+          
+            document.getElementById('swappedValue1').textContent = a;
+            document.getElementById('swappedValue2').textContent = b;
+            
+        
+            const container = document.querySelector('.values-container');
+            container.classList.add('swapping');
+            
+            
+            setTimeout(() => {
+                container.classList.remove('swapping');
+            }, 1500);
+        }
+
+      
+        function performSwap() {
+      const value1 = document.getElementById('value1').value;
+            const value2 = document.getElementById('value2').value;
+                   
+            document.getElementById('result').classList.add('hidden');
+            document.getElementById('error').style.display = 'none';            
+       
+            if (value1 === "" || value2 === "") {
+                showError("Please enter both values");
+                return;
+            }
+                   
+            document.getElementById('result').classList.remove('hidden');
+            swapValues(value1, value2);
+        }
+
+        function showError(message) {
+            const errorElement = document.getElementById('error');
+            errorElement.textContent = message;
+            errorElement.style.display = 'block';
+        }
+    </script>
+</body>
+</html>

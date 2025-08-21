@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+<link rel="stylesheet" href="./css/celsius.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="converter-container">
+        <h1>Celsius to Fahrenheit Converter</h1>
+        <div class="formula">
+            ℉ = (℃ × 1.8) + 32
+        </div>
+        
+        <div class="input-group">
+            <label for="celsius">Temperature in Celsius:</label>
+            <input type="number" id="celsius" placeholder="Enter temperature in ℃" step="0.1">
+        </div>
+        
+        <button onclick="convertTemperature()">Convert</button>
+        <div id="error" class="error"></div>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function celsiusToFahrenheit(celsius) {
+            return (celsius * 1.8) + 32;
+        }
+
+        function convertTemperature() {
+            const celsius = parseFloat(document.getElementById('celsius').value);
+            
+            document.getElementById('result').style.display = 'none';
+            document.getElementById('error').style.display = 'none';
+            
+            if (isNaN(celsius)) {
+                showError("Please enter a valid temperature");
+                return;
+            }
+            
+            const fahrenheit = celsiusToFahrenheit(celsius);
+            
+            const resultElement = document.getElementById('result');
+            resultElement.innerHTML = `
+                <div>${celsius.toFixed(1)}<span class="unit">℃</span> equals</div>
+                <div class="temperature-value">${fahrenheit.toFixed(1)}<span class="unit">℉</span></div>
+                <div style="margin-top: 10px; font-size: 14px; color: #666;">
+                    Calculation: (${celsius.toFixed(1)} × 1.8) + 32 = ${fahrenheit.toFixed(1)}
+                </div>
+            `;
+            resultElement.style.display = 'block';
+        }
+
+        function showError(message) {
+            const errorElement = document.getElementById('error');
+            errorElement.textContent = message;
+            errorElement.style.display = 'block';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Greeting Message</title>
+<link rel="stylesheet" href="./css/greeting.css">
+
+</head>
+<body>
+  <div class="container">
+    <h2>Greeting Generator</h2>
+    <input type="text" id="nameInput" placeholder="Enter your name (optional)">
+    <button onclick="greetUser()">Greet</button>
+    <div class="message" id="outputMessage"></div>
+  </div>
+
+  <script>
+    function greet(name) {
+      const messageBox = document.getElementById("outputMessage");
+      if (name === undefined || name.trim() === "") {
+        messageBox.textContent = "Good Morning";
+      } else {
+        messageBox.textContent = "Hello, " + name + "!";
+      }
+    }
+
+    function greetUser() {
+      const nameValue = document.getElementById("nameInput").value;
+      greet(nameValue);
+    }
+  </script>
+</body>
+</html>

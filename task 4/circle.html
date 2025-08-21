@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+<link rel="stylesheet" href="./css/circle.css">
+
+</head>
+
+<body>
+
+    <div class="calculator">
+        <h2>Circle Area Calculator</h2>
+        <input type="number" id="radius" placeholder="Enter radius" min="0" step="any">
+        <br>
+        <button onclick="displayArea()">Calculate Area</button>
+        <div class="result" id="output"></div>
+    </div>
+
+    <script>
+        function calculateArea(radius) {
+            const pi = Math.PI;
+            return pi * radius * radius;
+        }
+
+        function displayArea() {
+            const r = parseFloat(document.getElementById("radius").value);
+            const resultBox = document.getElementById("output");
+
+            if (isNaN(r) || r <= 0) {
+                resultBox.textContent = "Please enter a valid positive radius.";
+                return;
+            }
+
+            const area = calculateArea(r);
+            resultBox.textContent = `Area of Circle = ${area.toFixed(2)} units²`;
+        }
+    </script>
+
+</body>
+
+</html>
